@@ -1,7 +1,8 @@
 services:
   - type: web
-    name: spam-email-detection-app
+    name: mailshield-ml
     runtime: python
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn app:app
     envVars:
