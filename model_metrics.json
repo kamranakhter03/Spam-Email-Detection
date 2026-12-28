@@ -1,0 +1,63 @@
+{
+  "selected_model": "Tuned LogisticRegression (TF-IDF)",
+  "dataset_rows_after_cleaning": 4993,
+  "train_size": 3994,
+  "test_size": 999,
+  "accuracy": 0.985,
+  "precision_spam": 0.9633,
+  "recall_spam": 0.9863,
+  "f1_spam": 0.9747,
+  "roc_auc": 0.9981,
+  "confusion_matrix": [
+    [
+      695,
+      11
+    ],
+    [
+      4,
+      289
+    ]
+  ],
+  "comparison": [
+    {
+      "Model": "MultinomialNB + CountVectorizer",
+      "Accuracy": 0.96,
+      "Precision (Spam)": 0.8941,
+      "Recall (Spam)": 0.9795,
+      "F1-Score (Spam)": 0.9349,
+      "ROC-AUC": 0.9822
+    },
+    {
+      "Model": "MultinomialNB + TF-IDF",
+      "Accuracy": 0.959,
+      "Precision (Spam)": 0.9172,
+      "Recall (Spam)": 0.9454,
+      "F1-Score (Spam)": 0.9311,
+      "ROC-AUC": 0.993
+    },
+    {
+      "Model": "LogisticRegression + TF-IDF",
+      "Accuracy": 0.98,
+      "Precision (Spam)": 0.9475,
+      "Recall (Spam)": 0.9863,
+      "F1-Score (Spam)": 0.9666,
+      "ROC-AUC": 0.9969
+    },
+    {
+      "Model": "Tuned MultinomialNB (CountVec)",
+      "Accuracy": 0.965,
+      "Precision (Spam)": 0.9135,
+      "Recall (Spam)": 0.9727,
+      "F1-Score (Spam)": 0.9421,
+      "ROC-AUC": 0.986
+    },
+    {
+      "Model": "Tuned LogisticRegression (TF-IDF)",
+      "Accuracy": 0.985,
+      "Precision (Spam)": 0.9633,
+      "Recall (Spam)": 0.9863,
+      "F1-Score (Spam)": 0.9747,
+      "ROC-AUC": 0.9981
+    }
+  ]
+}
