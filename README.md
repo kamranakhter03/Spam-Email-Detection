@@ -2,7 +2,7 @@
 
 <p align="justify">An end-to-end <strong>Spam Email Detection</strong> web application built with <strong>Python, Scikit-learn, Flask, HTML, and CSS</strong>. It analyzes email subject lines and message bodies to classify them as <strong>Likely Spam</strong> or <strong>Safe / Genuine</strong> using a leakage-free TF-IDF + tuned Logistic Regression pipeline trained on <strong>4,993 unique emails</strong>. The interface displays clear probability scores, a plain-English safety summary, live message statistics, and the exact words that influenced each prediction.</p>
 
-> **Live Demo:** *Deployment URL will be added here once deployed on Render (`render.yaml`: `spam-detect-app`).*
+> **Live Demo:** [https://spam-detect-app.onrender.com](https://spam-detect-app.onrender.com)
 
 ---
 
@@ -134,5 +134,10 @@ Open `http://127.0.0.1:5000` in your browser *(or set `PORT=5001` to run on a di
 
 ---
 
-**Developed By Er. Kamran Akhter**  
-Portfolio: [https://kamranakhter03.github.io/](https://kamranakhter03.github.io/)
+## Author
+
+**Developed By Er. Kamran Akhter**
+
+- Portfolio: [https://kamranakhter03.github.io/](https://kamranakhter03.github.io/)
+- GitHub: [https://github.com/kamranakhter03](https://github.com/kamranakhter03)
+- LinkedIn: [https://www.linkedin.com/in/kamranakhter03/](https://www.linkedin.com/in/kamranakhter03/)
