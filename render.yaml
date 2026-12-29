@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: mailshield-ml
+    name: spam-detect-app
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt

@@ -1,36 +1,44 @@
-# MailShield — Spam Email Detection Web App
+# Spam Email Detection
 
-An end-to-end **Spam Email Detection** web application built with **Python, Scikit-learn, Flask, and clean HTML/CSS**. It classifies emails as **Spam** or **Legitimate (Not Spam)** using a leakage-free TF-IDF + Logistic Regression pipeline, showing exact class probabilities and the key terms influencing each prediction.
+<p align="justify">An end-to-end <strong>Spam Email Detection</strong> NLP web application built with <strong>Python, Scikit-learn, Flask, HTML, and CSS</strong>. It analyzes email subject lines and message bodies to classify them as <strong>Likely Spam</strong> or <strong>Safe / Genuine</strong> using a leakage-free TF-IDF + Logistic Regression pipeline trained on <strong>4,993 unique Enron emails</strong>, displaying real probability scores, a plain-English safety summary, and the key words that influenced each prediction.</p>
 
-*(Configured Render service name in `render.yaml`: `mailshield-ml` — deploy via Render Blueprint)*
+> **Live Demo:** *Deployment URL will be added here once deployed on Render (`render.yaml`: `spam-detect-app`).*
 
 ---
 
 ## Application Screenshots
 
-### Main Input Interface
-![MailShield Home Page](screenshots/home-page.png)
+### Main Email Content Inspector
+![Spam Email Detection Home](screenshots/home-page.png)
 
 ### Real Prediction Output — Spam Detected
-![MailShield Spam Prediction](screenshots/prediction-spam.png)
+![Spam Email Detection Spam Output](screenshots/prediction-spam.png)
 
-### Real Prediction Output — Legitimate Email (Ham)
-![MailShield Ham Prediction](screenshots/prediction-ham.png)
+### Real Prediction Output — Legitimate Email
+![Spam Email Detection Ham Output](screenshots/prediction-ham.png)
 
 ---
 
-## Key Features
+## EDA & Model Evaluation Visualizations
 
-- **Clean Enterprise UI (`templates/index.html`)**: Minimal white SaaS layout with live word/character counter, 4 sample test buttons, probability bars, confidence pill, and detected trigger keywords.
-- **Zero Data Leakage**: Removed duplicate emails before splitting; fitted `CountVectorizer` / `TfidfVectorizer` strictly inside scikit-learn `Pipeline`s on **training data only**.
-- **Model Comparison & Tuning**: Compared 5 Naive Bayes and Logistic Regression pipelines with 5-fold `GridSearchCV` hyperparameter tuning.
-- **Production-Ready API (`app.py`)**: Includes `GET /`, `POST /predict` (JSON & form), `GET /health`, `model.pkl`, `vectorizer.pkl`, `requirements.txt`, and `render.yaml`.
+### Exploratory Data Analysis
+![Spam Email EDA](screenshots/eda-overview.png)
+
+### Confusion Matrix & ROC Curve
+![Spam Email Model Evaluation](screenshots/model-evaluation.png)
+
+---
+
+## Dataset, Cleaning & Preprocessing
+
+- **Source:** `spam_ham_dataset.csv` (Enron Spam/Ham dataset, included locally).
+- **Data Cleaning:** Removed `Unnamed: 0` index column and **exact duplicate email texts** → **4,993 unique emails** (`3,994` stratified train / `999` unseen test).
+- **Text Preprocessing:** Lowercase normalization, leading `subject:` removal, punctuation stripping, whitespace collapse.
+- **Zero Data Leakage:** Text vectorizers (`CountVectorizer` / `TfidfVectorizer`) were fitted **inside scikit-learn `Pipeline`s on training data only**.
 
 ---
 
 ## Verified Model Performance (Unseen Test Set — 999 Emails)
-
-Dataset cleaned from duplicate email texts → **4,993 unique Enron emails** (`3,994` train / `999` stratified test).
 
 | Model | Accuracy | Precision (Spam) | Recall (Spam) | F1-Score (Spam) | ROC-AUC |
 |---|---:|---:|---:|---:|---:|
@@ -40,60 +48,38 @@ Dataset cleaned from duplicate email texts → **4,993 unique Enron emails** (`3
 | MultinomialNB + CountVectorizer | 96.00% | 89.41% | 97.95% | 93.49% | 0.9822 |
 | MultinomialNB + TF-IDF | 95.90% | 91.72% | 94.54% | 93.11% | 0.9930 |
 
-**Confusion Matrix (`Tuned LogisticRegression (TF-IDF)`):**
-- Legitimate correctly classified: **695** | False Positives: **11**
-- Spam correctly detected: **289** | Spam missed (False Negatives): **4**
+**Confusion Matrix (Test Set):** `[[695, 11], [4, 289]]` — only **4 spam emails missed** out of 293.
+
+---
+
+## Workflow Architecture
+
+```text
+Raw Email Text -> clean_text() -> TfidfVectorizer (8,000 features, fit on train)
+       -> Tuned LogisticRegression -> Spam / Ham Verdict + Probabilities + Top Keywords
+```
 
 ---
 
 ## Technology Stack
 
-- **Language:** Python
-- **ML & NLP:** Scikit-learn (TF-IDF, Logistic Regression, MultinomialNB, GridSearchCV), Pandas, NumPy, Joblib
+- **Language & NLP:** Python, Scikit-learn, Pandas, NumPy, Matplotlib, Seaborn, Joblib
 - **Backend:** Flask, Gunicorn
 - **Frontend:** Semantic HTML5, Modern CSS3, minimal vanilla JavaScript
-- **Deployment:** Render (`render.yaml` with `name: mailshield-ml`)
-
----
-
-## Project Structure
-
-```text
-Spam-Email-Detection/
-├── screenshots/
-│   ├── home-page.png
-│   ├── prediction-spam.png
-│   └── prediction-ham.png
-├── templates/
-│   └── index.html                                       # MailShield HTML/CSS UI
-├── Machine_Learning_Based_Spam_Detection_System.ipynb   # Executed beginner-friendly notebook
-├── spam_ham_dataset.csv                                 # Enron spam/ham dataset
-├── model.pkl                                            # Trained LogisticRegression model
-├── vectorizer.pkl                                       # Fitted TfidfVectorizer
-├── model_metrics.json                                   # Saved evaluation metrics
-├── app.py                                               # Flask web app & JSON API
-├── requirements.txt
-├── render.yaml                                          # Render blueprint (mailshield-ml)
-└── README.md
-```
+- **Deployment Config:** Render (`render.yaml` → `spam-detect-app`)
 
 ---
 
 ## How to Run Locally
 
 ```bash
-git clone https://github.com/kamranakhter03/Spam-Email-Detection.git
-cd Spam-Email-Detection
 pip install -r requirements.txt
 python app.py
 ```
 
-Open `http://127.0.0.1:5000` in your browser.
+Open `http://127.0.0.1:5000` in your browser (or set `PORT=5001` to run on another port).
 
 ---
 
-## Author
-
-**Mohammad Kamran Akhter**
-- GitHub: https://github.com/kamranakhter03
-- LinkedIn: https://www.linkedin.com/in/kamranakhter03/
+**Developed By Er. Kamran Akhter**  
+Portfolio: [https://kamranakhter03.github.io/](https://kamranakhter03.github.io/)
