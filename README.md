@@ -138,6 +138,6 @@ Open `http://127.0.0.1:5000` in your browser *(or set `PORT=5001` to run on a di
 
 **Developed By Er. Kamran Akhter**
 
-- Portfolio: [https://kamranakhter03.github.io/](https://kamranakhter03.github.io/)
+- Portfolio: [https://kamranakhter03.vercel.app/](https://kamranakhter03.vercel.app/)
 - GitHub: [https://github.com/kamranakhter03](https://github.com/kamranakhter03)
 - LinkedIn: [https://www.linkedin.com/in/kamranakhter03/](https://www.linkedin.com/in/kamranakhter03/)
